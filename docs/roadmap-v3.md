@@ -65,6 +65,14 @@ Itens mapeados para a operação do personal trainer. Estar nesta seção não s
 - **Esforço**: médio.
 - **Referência**: [tela de Alunos](../assets/js/view-alunos.js), [ações de exclusão](../assets/js/modal-acao-slot.js), [spec de GCal](specs/gcal-sync.md) e [spec de Finanças](specs/financas-ciclo-cobranca.md).
 
+### [ ] 1.13 Aviso claro de alteração não confirmada
+
+- **Resultado esperado**: quando uma alteração anterior ficar sem confirmação do servidor, o app diz que a ação atual (por exemplo, uma exclusão) não foi feita, mostra qual alteração travou e oferece "Enviar de novo" ou "Descartar"; quando só o Google Agenda falhar, a ação vale no app e aparece apenas um aviso discreto.
+- **Origem (2026-12-31)**: a Josy não conseguiu excluir recorrências e caiu no bloco "Alteração não confirmada", que não explica o que houve. O dono avaliou que foi intermitência e aprovou o protótipo, sem mudança de código por enquanto.
+- **Decidir antes**: textos finais; se a faixa do topo aparece sempre ou só ao tentar uma ação; tirar o `flush-gcal` da operação rastreada para que falha do Google não vire pendência.
+- **Esforço**: baixo a médio.
+- **Referência**: [protótipo](reference/prototipos/aviso-alteracao-nao-confirmada.md), [contexto de dados](../assets/js/app-shell/contexto-dados.js), [recuperação](../assets/js/app-shell/recuperacao-dados.js) e [spec de interface, seção 8](specs/interface-e-navegacao.md).
+
 ## Confiabilidade e infraestrutura
 
 ### [x] 2.2 Consolidar os gatilhos de sincronização
