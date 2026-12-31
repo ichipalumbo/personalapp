@@ -1,6 +1,6 @@
 # Roadmap de Melhorias — Personal Josy
 
-> **Status**: Roadmap oficial · **Atualizado**: 2026-11-03
+> **Status**: Roadmap oficial · **Atualizado**: 2026-12-31
 > Índice de evolução do produto: problemas a resolver, entregas, dependências e decisões pendentes.
 > Substitui o [roadmap anterior](archive/roadmaps/roadmap-v1.md), renomeado pelo dono e preservado como registro para consulta histórica.
 
@@ -55,6 +55,15 @@ Itens mapeados para a operação do personal trainer. Estar nesta seção não s
 - **Situação atual**: os antigos filtros de status/objetivo foram removidos; por isso o item deixa de ser descrito como parcialmente entregue.
 - **Esforço**: muito baixo para busca por nome.
 - **Referência**: [tela de Alunos](../assets/js/view-alunos.js), [spec de interface, seção 6.4](specs/interface-e-navegacao.md) e [plano da frente (T06)](plans/2026-10-27-plan-confiabilidade-gcal-testes-alunos.md).
+
+### [ ] 1.12 Excluir as aulas futuras ao desativar um aluno
+
+- **Resultado esperado**: ao desativar um aluno, o app pergunta a partir de qual data as aulas dele saem da agenda e remove de uma vez as séries recorrentes e aulas avulsas dali em diante, mantendo o histórico anterior (aulas dadas, ciclos e cobranças).
+- **Origem (2026-12-31)**: pedido do dono depois de a Josy inativar alunos que não fazem mais aula a partir de dezembro e precisar apagar as recorrências de cada um.
+- **Decidir antes**: data sugerida (hoje ou fim do ciclo vigente); destino das reposições pendentes; o que acontece se o aluno for reativado.
+- **Risco/dependência**: mexe nas séries do Google Calendar (aparar com data final em vez de apagar a série inteira) e na contagem do ciclo vigente; reaproveitar o fluxo "Excluir daqui pra frente" (`aparaCadeiaSerieAPartirDe`).
+- **Esforço**: médio.
+- **Referência**: [tela de Alunos](../assets/js/view-alunos.js), [ações de exclusão](../assets/js/modal-acao-slot.js), [spec de GCal](specs/gcal-sync.md) e [spec de Finanças](specs/financas-ciclo-cobranca.md).
 
 ## Confiabilidade e infraestrutura
 
